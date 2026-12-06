@@ -1,0 +1,13 @@
+Risposte – Il pannello dei server
+
+1. Il pulsante «Riavvia»
+
+Non si può modificare direttamente "server.online" dentro "SchedaServer", perché i dati ricevuti tramite props devono essere considerati di sola lettura. Il dato "online" appartiene ai dati gestiti da "App", che dovrebbe occuparsi anche di modificarlo. Per farlo servirebbe "useState", insieme a una funzione che aggiorni lo stato, argomento che viene affrontato nella settimana 8.
+
+2. Lo stato calcolato due volte
+
+È impossibile perché "statoServer" è una funzione che, a parità di dati in ingresso, restituisce sempre lo stesso risultato. Sia le schede sia il riepilogo utilizzano la stessa funzione e gli stessi dati, quindi il numero di server critici mostrato deve corrispondere sempre alle schede rosse.
+
+3. Chi riceve cosa
+
+Scelgo "BadgeStato", che riceve soltanto la stringa "stato". In questo modo il componente riceve esclusivamente l'informazione necessaria per mostrare il colore e il testo corretti, senza dipendere dall'intero oggetto server. Diventa così più semplice da riutilizzare e da mantenere.
